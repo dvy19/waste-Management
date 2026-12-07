@@ -134,49 +134,48 @@ const login=async(req,res)=>{
         });
     }
 };
+const createProfile = async (req, res) => {
+    try {
+        console.log(req.body);
+        console.log(req.file);
 
-const createProfile=async(req,res)=>{
-    try{
-
-        console.log(req.body)
-
-
-        const { city, pinCode , address, phoneNumber}=req.body;
+        const { city, pinCode, address, phoneNumber } = req.body;
 
         const coordinates = JSON.parse(req.body.coordinates);
 
-        console.log(req.body)
-        const user=req.user.userId;
-        console.log(user)
+        const user = req.user.userId;
+
+        const profileImage = req.file ? req.file.path : null;
 
         await UserStats.create({
-            user: user,
+            user,
             points: 0,
             itemsAdded: 0
         });
 
-        
-        
+        const userProfile = await UserDetails.create({
+            city,
+            pinCode,
+            address,
+            coordinates,
+            user,
+            profile: profileImage,
+            phoneNumber
+        });
 
-        const userProfile=await UserDetails.create({
-            city,pinCode,address,coordinates , user:user , profile:profileImage , phoneNumber
-        })
+        res.status(201).json({
+            message: "Profile created successfully",
+            data: userProfile
+        });
 
-        res.status(200).json({
-            message:"profile created success",
-            data:userProfile,
-            
-        })
-    }
-
-    catch (error) {
+    } catch (error) {
         console.error(error);
 
         res.status(500).json({
             message: "Server error"
         });
     }
-}
+};
 
 const getProfile=async(req,res)=>{
 
