@@ -145,7 +145,7 @@ const createProfile = async (req, res) => {
 
         const user = req.user.userId;
 
-        const profileImage = req.file ? req.file.path : null;
+        const profile = req.file ? req.file.path : null;
 
         await UserStats.create({
             user,
@@ -159,7 +159,7 @@ const createProfile = async (req, res) => {
             address,
             coordinates,
             user,
-            profile: profileImage,
+            profile,
             phoneNumber
         });
 
