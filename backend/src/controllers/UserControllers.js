@@ -35,8 +35,8 @@ const register=async(req,res)=>{
         // Store token in HTTP-only cookie
         res.cookie("accessToken", accessToken, {
             httpOnly: true,
-            secure: false, // true in production with HTTPS
-            sameSite: "lax",
+            secure: true, // true in production with HTTPS
+            sameSite: "none",
             maxAge: 15 * 60 * 1000
         });
        
