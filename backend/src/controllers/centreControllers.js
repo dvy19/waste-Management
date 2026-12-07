@@ -110,7 +110,9 @@ const getCentreById=async(req,res)=>{
 
         const id=req.params.id;
 
-        const centre=await Centre.findById({id})
+        console.log(id)
+
+        const centre=await Centre.findById(id)
 
         //const centre=await Centre.findOne({_id:id})
         
